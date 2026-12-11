@@ -1,0 +1,88 @@
+{
+  "blank_count": 1,
+  "coefficients": [
+    8,
+    4,
+    1,
+    4
+  ],
+  "evidence": [
+    {
+      "reading": "r1",
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "reading": "r2",
+      "x": "2",
+      "y": "10/3"
+    },
+    {
+      "reading": "r3",
+      "x": "6",
+      "y": "26/5"
+    },
+    {
+      "reading": "r4",
+      "x": "8",
+      "y": "17/3"
+    }
+  ],
+  "positions": [
+    {
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "x": "2",
+      "y": "10/3"
+    },
+    {
+      "x": "3",
+      "y": "4"
+    },
+    {
+      "x": "4",
+      "y": "9/2"
+    },
+    {
+      "x": "6",
+      "y": "26/5"
+    },
+    {
+      "x": "8",
+      "y": "17/3"
+    }
+  ],
+  "profile": "proj-paper",
+  "profile_created": true,
+  "profile_proof": "36417e851bdff7a1fe7a0c770fcc6e57c76aab3faa2bd4d1f1f72c3957557439",
+  "proof": "36417e851bdff7a1fe7a0c770fcc6e57c76aab3faa2bd4d1f1f72c3957557439",
+  "published_ruler": {
+    "coefficients": [
+      8,
+      4,
+      1,
+      4
+    ],
+    "format": "projective"
+  },
+  "rail": "paper",
+  "rank": 3,
+  "ready": true,
+  "reason": null,
+  "record_created": true,
+  "ruler": {
+    "coefficients": [
+      8,
+      4,
+      1,
+      4
+    ],
+    "format": "projective"
+  },
+  "run": "paper-seal",
+  "seal": "585817f2ca4e706fec0f36829c407422c6b885e9d37c5956a024c041ccee5813",
+  "sight_count": 4,
+  "status": "ready"
+}

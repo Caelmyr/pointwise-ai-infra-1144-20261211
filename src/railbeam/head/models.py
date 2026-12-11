@@ -29,8 +29,15 @@ def material_at(card, tick):
             if Fraction(marker['x']) == tick:
                 return Fraction(marker['y'])
         return None
-    need(card['material']['format'] == 'piecewise', 'unsupported native material', 409)
-    scale = Scale.decoded(card['material']['knots'])
+    material = card['material']
+    if material.get('format') == 'projective':
+        a, b, c, d = (int(value) for value in material['coefficients'])
+        denominator = c * tick + d
+        if denominator == 0:
+            return None
+        return (a * tick + b) / denominator
+    need(material.get('format') == 'piecewise', 'unsupported native material', 409)
+    scale = Scale.decoded(material['knots'])
     return scale.value(tick)
 
 
@@ -42,6 +49,6 @@ def outcome(geometry, value, shutter):
     return 'blanked' if shutter.band(value) is not None else 'emitted'
 
 
-def position_view(tick, value, revision, result):
+def position_view(tick, value, revision, result, band=None):
     return {'x': str(tick), 'y': str(value) if value is not None else None, 'shadow_revision': revision,
-            'outcome': result, 'energized': result == 'emitted'}
+            'outcome': result, 'energized': result == 'emitted', 'band': band}

@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ..scales.models import ProjectiveScale
 from ..wire import digest, fields, key, need, scalar
 
 
@@ -51,13 +52,35 @@ def destinations(start, stop, markers):
     return {'window': [str(start), str(stop)], 'ticks': [str(value) for value in markers]}
 
 
-def build(order, scale, proof, start, stop, ticks, shutter, geometry):
-    need(scale.covers(start, stop), 'manual scale does not cover the order window', 409)
-    points = [{'x': str(x), 'y': str(scale.value(x))} for x in ticks]
-    payload = {'format': 'piecewise', 'knots': scale.wire()} if order.layout == 'native' else {'format': 'points'}
+def build(order, ruler, proof, start, stop, ticks, shutter, geometry):
+    projective = isinstance(ruler, ProjectiveScale)
+    if projective:
+        # Native continuous certification: every input in the window must be
+        # defined and the whole image must stay inside the physical output axis.
+        ruler.certify_window(geometry, start, stop)
+    else:
+        need(ruler.covers(start, stop), 'manual scale does not cover the order window', 409)
+    points = []
+    for x in ticks:
+        y = ruler.value(x)
+        need(y is not None, 'scale is undefined at a required positioning mark', 409)
+        points.append({'x': str(x), 'y': str(y)})
+    if order.layout == 'native':
+        if projective:
+            material = {'format': 'projective', 'coefficients': list(ruler.coeffs)}
+        else:
+            material = {'format': 'piecewise', 'knots': ruler.wire()}
+    else:
+        # The indexed card carries only the finite certified mark table;
+        # unlisted positions are answered as uncertified by the head.
+        material = {'format': 'points'}
     return {'rail': order.rail, 'job': order.job, 'source': order.profile, 'source_proof': proof,
             'layout': order.layout, 'positions': destinations(start, stop, ticks), 'preview': points,
-            'material': payload, 'shadow_at_prepare': shutter.revision, **card_layout(geometry, order.layout, ticks)}
+            'material': material,
+            # Manual cards replay the shade page captured at prepare time; the
+            # batch-calibrated projective ruler tracks the live controller band.
+            'gate_policy': 'live' if projective else 'pinned',
+            'shadow_at_prepare': shutter.revision, **card_layout(geometry, order.layout, ticks)}
 
 
 def identity(profile, layout, start, stop, ticks):

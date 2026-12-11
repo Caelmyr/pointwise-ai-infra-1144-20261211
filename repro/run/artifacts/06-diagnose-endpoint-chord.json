@@ -1,0 +1,47 @@
+{
+  "knots": [
+    {
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "x": "8",
+      "y": "17/3"
+    }
+  ],
+  "largest_error": "7/6",
+  "mean_signed_error": "7/15",
+  "observed": 4,
+  "out_of_scope": 0,
+  "rail": "paper",
+  "rated": 4,
+  "rows": [
+    {
+      "error": "0",
+      "estimate": "1",
+      "measured": "1",
+      "x": "0"
+    },
+    {
+      "error": "7/6",
+      "estimate": "13/6",
+      "measured": "10/3",
+      "x": "2"
+    },
+    {
+      "error": "7/10",
+      "estimate": "9/2",
+      "measured": "26/5",
+      "x": "6"
+    },
+    {
+      "error": "0",
+      "estimate": "17/3",
+      "measured": "17/3",
+      "x": "8"
+    }
+  ],
+  "run": "paper-seal",
+  "seal": "585817f2ca4e706fec0f36829c407422c6b885e9d37c5956a024c041ccee5813",
+  "state": "ready"
+}

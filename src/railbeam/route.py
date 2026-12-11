@@ -1,5 +1,6 @@
 """One transaction boundary for terminal commands and HTTP requests."""
 
+from .calibration import service as calibration
 from .cards import service as cards
 from .captures import service as captures
 from .head import service as head
@@ -23,6 +24,7 @@ VIEWS = {
     'fragment': captures.inspect_fragment,
     'fragments': captures.list_fragments,
     'verify-run': captures.verify_run,
+    'calibration': calibration.calibration_query,
     'scale': scales.inspect_scale,
     'profiles': scales.list_profiles,
     'positions': scales.check_positions,
@@ -56,6 +58,9 @@ WRITES = {
     'open-capture': captures.create_run,
     'capture': captures.record,
     'seal': captures.seal_run,
+    'calibrate': calibration.calibrate,
+    'batch-calibrate': calibration.calibrate,
+    'batch-calibration': calibration.calibrate,
     'set-scale': scales.make_scale,
     'set-shade': shutters.update,
     'prepare': cards.prepare,

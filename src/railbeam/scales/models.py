@@ -1,10 +1,10 @@
-"""Hand-entered piecewise straight scales, evaluated exactly."""
+"""Hand-entered piecewise straight scales, exact projective rulers and evaluation."""
 
 from bisect import bisect_left
 from dataclasses import dataclass
 from fractions import Fraction
 
-from ..wire import fields, need
+from ..wire import Fault, fields, need
 
 
 @dataclass(frozen=True)
@@ -45,6 +45,85 @@ class Scale:
 
     def covers(self, lower, upper):
         return self.marks[0][0] <= lower <= upper <= self.marks[-1][0]
+
+
+@dataclass(frozen=True)
+class ProjectiveScale:
+    """One reversible projection ruler ``y=(a*x+b)/(c*x+d)``.
+
+    The four coefficients are kept as primitive integers with a fixed sign
+    convention, so multiplying all four by any non-zero number (or any rational
+    rescaling) canonicalises to the same tuple and the same proof.
+    """
+
+    coeffs: tuple
+
+    @classmethod
+    def parse_wire(cls, wire):
+        need(isinstance(wire, dict), 'projective ruler material must be an object', 500)
+        raw = wire.get('coefficients')
+        need(isinstance(raw, list) and len(raw) == 4,
+             'projective ruler needs exactly four coefficients', 500)
+        need(all(type(value) is int for value in raw),
+             'projective coefficients must be exact integers', 500)
+        need(any(value != 0 for value in raw), 'projective coefficients are all zero', 500)
+        return cls(tuple(raw))
+
+    @property
+    def a(self):
+        return self.coeffs[0]
+
+    @property
+    def b(self):
+        return self.coeffs[1]
+
+    @property
+    def c(self):
+        return self.coeffs[2]
+
+    @property
+    def d(self):
+        return self.coeffs[3]
+
+    def wire(self):
+        return {'format': 'projective', 'coefficients': [int(value) for value in self.coeffs]}
+
+    def value(self, tick):
+        denominator = self.c * tick + self.d
+        if denominator == 0:
+            return None
+        return (self.a * tick + self.b) / denominator
+
+    def determinant(self):
+        return self.a * self.d - self.b * self.c
+
+    def reversible(self):
+        return self.determinant() != 0
+
+    def defined_on(self, lower, upper):
+        """A linear denominator has no zero anywhere on the closed interval."""
+        low_denominator = self.c * lower + self.d
+        high_denominator = self.c * upper + self.d
+        return (low_denominator != 0 and high_denominator != 0
+                and (low_denominator > 0) == (high_denominator > 0))
+
+    def certify_window(self, geometry, lower, upper):
+        """Continuous native certification: defined at every x and inside y axis."""
+        if not self.defined_on(lower, upper):
+            raise Fault('projective ruler has a pole inside the certified window', 409)
+        y_low = self.value(lower)
+        y_high = self.value(upper)
+        if not geometry.output.includes(y_low) or not geometry.output.includes(y_high):
+            raise Fault('projective ruler window output leaves the physical output axis', 409)
+        return y_low, y_high
+
+
+def load_ruler(content):
+    if isinstance(content, list):
+        return Scale.decoded(content)
+    if isinstance(content, dict) and content.get('format') == 'projective':
+        return ProjectiveScale.parse_wire(content)
+    raise Fault('stored scale material has an unknown format', 500)
 
 
 def paired(rows):

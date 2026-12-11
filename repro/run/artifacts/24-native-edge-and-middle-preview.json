@@ -1,0 +1,28 @@
+{
+  "x3": {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "energized": false,
+    "job": "strip-native",
+    "outcome": "blanked",
+    "rail": "paper",
+    "shadow_revision": 1,
+    "x": "3",
+    "y": "4"
+  },
+  "x4": {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "energized": false,
+    "job": "strip-native",
+    "outcome": "blanked",
+    "rail": "paper",
+    "shadow_revision": 1,
+    "x": "4",
+    "y": "9/2"
+  }
+}

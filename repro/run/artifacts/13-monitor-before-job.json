@@ -1,0 +1,29 @@
+{
+  "bay": {
+    "fitted": null,
+    "native": {
+      "content": {
+        "reference_x": "0",
+        "reference_y": "1"
+      },
+      "kind": "monitor",
+      "owner": "cam-ref"
+    },
+    "pockets": 4,
+    "rail": "paper",
+    "used_pockets": 0
+  },
+  "mount": {
+    "created": true,
+    "monitor": "cam-ref",
+    "rail": "paper",
+    "reference_x": "0",
+    "reference_y": "1"
+  },
+  "read": {
+    "monitor": "cam-ref",
+    "rail": "paper",
+    "reference_x": "0",
+    "reference_y": "1"
+  }
+}

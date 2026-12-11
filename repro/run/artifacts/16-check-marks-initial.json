@@ -1,0 +1,41 @@
+{
+  "can_energize": 4,
+  "job": "strip-native",
+  "marks": [
+    {
+      "band": null,
+      "energized": true,
+      "outcome": "emitted",
+      "shadow_revision": 0,
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "band": null,
+      "energized": true,
+      "outcome": "emitted",
+      "shadow_revision": 0,
+      "x": "2",
+      "y": "10/3"
+    },
+    {
+      "band": null,
+      "energized": true,
+      "outcome": "emitted",
+      "shadow_revision": 0,
+      "x": "6",
+      "y": "26/5"
+    },
+    {
+      "band": null,
+      "energized": true,
+      "outcome": "emitted",
+      "shadow_revision": 0,
+      "x": "8",
+      "y": "17/3"
+    }
+  ],
+  "proof": "db1b7d3c5bda341851294c2556c61f9fb1dc27c9d075b99d8a02c99e85300544",
+  "rail": "paper",
+  "shadow_revision": 0
+}

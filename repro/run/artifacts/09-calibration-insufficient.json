@@ -1,0 +1,28 @@
+{
+  "blank_count": 0,
+  "coefficients": null,
+  "evidence": [
+    {
+      "reading": "r1",
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "reading": "r2",
+      "x": "2",
+      "y": "10/3"
+    }
+  ],
+  "positions": [],
+  "proof": "0282c9af49419827ab7cba1c105ecf2b185824a4d8cfacc5057ef8ef403776b9",
+  "rail": "paper",
+  "rank": 2,
+  "ready": false,
+  "reason": "evidence does not uniquely determine one projective ruler (linear rank 2 of 3, 2 sight readings)",
+  "record_created": true,
+  "ruler": null,
+  "run": "too-few",
+  "seal": "428476b2fb75e22e6275ecb445d2ebbc5b08a81f2b726c1e1f14af22c596deb6",
+  "sight_count": 2,
+  "status": "insufficient"
+}

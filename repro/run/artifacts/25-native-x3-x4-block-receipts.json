@@ -1,0 +1,34 @@
+{
+  "x3": {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "energized": false,
+    "job": "strip-native",
+    "outcome": "blanked",
+    "pulse": "pulse-x3-edge-blocked",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 5,
+    "shadow_revision": 1,
+    "x": "3",
+    "y": "4"
+  },
+  "x4": {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "energized": false,
+    "job": "strip-native",
+    "outcome": "blanked",
+    "pulse": "pulse-x4-middle-blocked",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 4,
+    "shadow_revision": 1,
+    "x": "4",
+    "y": "9/2"
+  }
+}

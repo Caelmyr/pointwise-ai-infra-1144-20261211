@@ -1,0 +1,13 @@
+{
+  "band": null,
+  "energized": true,
+  "job": "strip-native",
+  "outcome": "emitted",
+  "pulse": "pulse-x8-safe-live",
+  "rail": "paper",
+  "replayed": false,
+  "sequence": 3,
+  "shadow_revision": 1,
+  "x": "8",
+  "y": "17/3"
+}

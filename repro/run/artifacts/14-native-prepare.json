@@ -1,0 +1,52 @@
+{
+  "created": true,
+  "gate_policy": "live",
+  "indexed_pockets": 0,
+  "job": "strip-native",
+  "layout": "native",
+  "material": {
+    "coefficients": [
+      8,
+      4,
+      1,
+      4
+    ],
+    "format": "projective"
+  },
+  "native_slots": 1,
+  "positions": {
+    "ticks": [
+      "0",
+      "2",
+      "6",
+      "8"
+    ],
+    "window": [
+      "0",
+      "8"
+    ]
+  },
+  "preview": [
+    {
+      "x": "0",
+      "y": "1"
+    },
+    {
+      "x": "2",
+      "y": "10/3"
+    },
+    {
+      "x": "6",
+      "y": "26/5"
+    },
+    {
+      "x": "8",
+      "y": "17/3"
+    }
+  ],
+  "proof": "db1b7d3c5bda341851294c2556c61f9fb1dc27c9d075b99d8a02c99e85300544",
+  "rail": "paper",
+  "shadow_at_prepare": 0,
+  "source": "proj-paper",
+  "source_proof": "36417e851bdff7a1fe7a0c770fcc6e57c76aab3faa2bd4d1f1f72c3957557439"
+}

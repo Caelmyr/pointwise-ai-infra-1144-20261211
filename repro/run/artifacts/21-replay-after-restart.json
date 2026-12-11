@@ -1,0 +1,13 @@
+{
+  "band": null,
+  "energized": true,
+  "job": "strip-native",
+  "outcome": "emitted",
+  "pulse": "pulse-x6-initial",
+  "rail": "paper",
+  "replayed": true,
+  "sequence": 1,
+  "shadow_revision": 0,
+  "x": "6",
+  "y": "26/5"
+}

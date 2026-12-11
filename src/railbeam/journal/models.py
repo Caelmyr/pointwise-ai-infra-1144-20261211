@@ -3,7 +3,8 @@
 from ..wire import count, fields, key, need
 
 
-ACTIONS = ('registration', 'seal', 'scale', 'shade', 'stage', 'fit', 'eject', 'mount', 'unmount', 'pulse')
+ACTIONS = ('registration', 'seal', 'scale', 'calibrate', 'shade', 'stage', 'fit', 'eject',
+           'mount', 'unmount', 'pulse')
 
 
 def row_bounds(packet):

@@ -31,6 +31,12 @@ CREATE TABLE IF NOT EXISTS scale (
     rail TEXT NOT NULL REFERENCES rails(rail), profile TEXT NOT NULL,
     content TEXT NOT NULL, proof TEXT NOT NULL, PRIMARY KEY(rail,profile)
 );
+CREATE TABLE IF NOT EXISTS calibrations (
+    rail TEXT NOT NULL REFERENCES rails(rail), run TEXT NOT NULL,
+    seal TEXT NOT NULL, status TEXT NOT NULL, reason TEXT,
+    evidence TEXT NOT NULL, coefficients TEXT, proof TEXT NOT NULL,
+    PRIMARY KEY(rail,run)
+);
 CREATE TABLE IF NOT EXISTS packets (
     rail TEXT NOT NULL REFERENCES rails(rail), job TEXT NOT NULL, identity TEXT NOT NULL,
     envelope TEXT NOT NULL, proof TEXT NOT NULL, PRIMARY KEY(rail,job)
@@ -46,7 +52,7 @@ CREATE TABLE IF NOT EXISTS mounted (
 CREATE TABLE IF NOT EXISTS pulses (
     id INTEGER PRIMARY KEY AUTOINCREMENT, rail TEXT NOT NULL, pulse TEXT NOT NULL,
     job TEXT NOT NULL, x TEXT NOT NULL, y TEXT, shadow_revision INTEGER NOT NULL,
-    outcome TEXT NOT NULL, UNIQUE(rail,pulse),
+    outcome TEXT NOT NULL, band TEXT, UNIQUE(rail,pulse),
     FOREIGN KEY(rail,job) REFERENCES packets(rail,job),
     FOREIGN KEY(rail,shadow_revision) REFERENCES shadow(rail,revision)
 );
@@ -65,6 +71,10 @@ class Store:
         with self.connection() as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.executescript('BEGIN IMMEDIATE;\n' + SCHEMA + '\nCOMMIT;')
+            columns = {row['name'] for row in db.execute('PRAGMA table_info(pulses)')}
+            if 'band' not in columns:
+                # Ledgers created by the initial product lack the blocking-band column.
+                db.execute('ALTER TABLE pulses ADD COLUMN band TEXT')
 
     @contextmanager
     def connection(self):

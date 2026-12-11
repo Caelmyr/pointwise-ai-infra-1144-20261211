@@ -5,7 +5,7 @@ import json
 from ..captures.api import observed, sealed
 from ..rails.api import get, signpost
 from ..wire import canonical, digest, need
-from .models import Scale, chord, distribution, paired, residuals
+from .models import Scale, chord, distribution, paired, residuals, load_ruler
 
 
 def find(db, rail, name):
@@ -13,23 +13,33 @@ def find(db, rail, name):
     need(row is not None, 'unknown manual scale', 404)
     values = json.loads(row['content'])
     need(digest(values) == row['proof'], 'manual scale check failed', 500)
-    return Scale.decoded(values), row['proof']
+    return load_ruler(values), row['proof']
+
+
+def store_material(db, rail, name, ruler, material, detail):
+    fingerprint = digest(material)
+    current = db.execute('SELECT proof FROM scale WHERE rail=? AND profile=?', (rail, name)).fetchone()
+    if current is not None:
+        need(current['proof'] == fingerprint, 'scale profile name already used by different material', 409)
+        material_ruler, recorded = find(db, rail, name)
+        need(material_ruler == ruler, 'existing scale material differs from published values', 500)
+        return material_ruler, recorded, False
+    db.execute('INSERT INTO scale VALUES (?,?,?,?)', (rail, name, canonical(material), fingerprint))
+    signpost(db, rail, 'scale', name, {'proof': fingerprint, **detail})
+    return ruler, fingerprint, True
 
 
 def publish(db, rail, name, points):
     config = get(db, rail)
     scale = Scale.parse(config, points)
     values = scale.wire()
-    fingerprint = digest(values)
-    current = db.execute('SELECT proof FROM scale WHERE rail=? AND profile=?', (rail, name)).fetchone()
-    if current is not None:
-        need(current['proof'] == fingerprint, 'manual scale name already used', 409)
-        material, recorded = find(db, rail, name)
-        need(material == scale, 'existing scale material differs from published values', 500)
-        return material, recorded, False
-    db.execute('INSERT INTO scale VALUES (?,?,?,?)', (rail, name, canonical(values), fingerprint))
-    signpost(db, rail, 'scale', name, {'proof': fingerprint, 'knots': len(values)})
-    return scale, fingerprint, True
+    return store_material(db, rail, name, scale, values, {'knots': len(values)})
+
+
+def publish_projective(db, rail, name, ruler):
+    material = ruler.wire()
+    return store_material(db, rail, name, ruler, material,
+                          {'kind': 'projective', 'coefficients': list(ruler.coeffs)})
 
 
 def gather(db, rail, run):

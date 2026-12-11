@@ -1,0 +1,39 @@
+[
+  {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "output": "4",
+    "shadowed": true
+  },
+  {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "output": "21/4",
+    "shadowed": true
+  },
+  {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "output": "9/2",
+    "shadowed": true
+  },
+  {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "output": "26/5",
+    "shadowed": true
+  },
+  {
+    "band": null,
+    "output": "17/3",
+    "shadowed": false
+  }
+]

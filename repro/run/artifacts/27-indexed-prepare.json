@@ -1,0 +1,55 @@
+{
+  "monitor_mount": {
+    "created": true,
+    "monitor": "monitor-idx",
+    "rail": "paper",
+    "reference_x": "0",
+    "reference_y": "1"
+  },
+  "plan": {
+    "created": true,
+    "gate_policy": "live",
+    "indexed_pockets": 4,
+    "job": "strip-points",
+    "layout": "indexed",
+    "material": {
+      "format": "points"
+    },
+    "native_slots": 0,
+    "positions": {
+      "ticks": [
+        "0",
+        "2",
+        "6",
+        "8"
+      ],
+      "window": [
+        "0",
+        "8"
+      ]
+    },
+    "preview": [
+      {
+        "x": "0",
+        "y": "1"
+      },
+      {
+        "x": "2",
+        "y": "10/3"
+      },
+      {
+        "x": "6",
+        "y": "26/5"
+      },
+      {
+        "x": "8",
+        "y": "17/3"
+      }
+    ],
+    "proof": "b81c94b065356ae58761381d79bc6bf15f33decebf263b1e558e0347d6c9cb61",
+    "rail": "paper",
+    "shadow_at_prepare": 0,
+    "source": "proj-points",
+    "source_proof": "36417e851bdff7a1fe7a0c770fcc6e57c76aab3faa2bd4d1f1f72c3957557439"
+  }
+}

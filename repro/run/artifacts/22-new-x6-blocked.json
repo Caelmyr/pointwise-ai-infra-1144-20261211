@@ -1,0 +1,16 @@
+{
+  "band": [
+    "4",
+    "21/4"
+  ],
+  "energized": false,
+  "job": "strip-native",
+  "outcome": "blanked",
+  "pulse": "pulse-x6-blocked-live",
+  "rail": "paper",
+  "replayed": false,
+  "sequence": 2,
+  "shadow_revision": 1,
+  "x": "6",
+  "y": "26/5"
+}

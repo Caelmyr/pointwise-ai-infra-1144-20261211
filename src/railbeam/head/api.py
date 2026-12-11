@@ -1,7 +1,9 @@
 """Write-once pulse receipts and physical activity accounting."""
 
+import json
+
 from ..rails.api import signpost
-from ..wire import need
+from ..wire import canonical, need
 
 
 OUTCOMES = ('emitted', 'blanked', 'uncertified', 'outside-output')
@@ -10,9 +12,10 @@ OUTCOMES = ('emitted', 'blanked', 'uncertified', 'outside-output')
 def decode(row):
     if row is None:
         return None
+    band = json.loads(row['band']) if row['band'] else None
     output = {field: row[field] for field in ('rail', 'job', 'pulse', 'x', 'y', 'shadow_revision', 'outcome')}
     need(output['outcome'] in OUTCOMES, 'invalid pulse outcome in ledger', 500)
-    return output | {'sequence': row['id'], 'energized': output['outcome'] == 'emitted'}
+    return output | {'sequence': row['id'], 'energized': output['outcome'] == 'emitted', 'band': band}
 
 
 def saved(db, rail, pulse):
@@ -20,10 +23,11 @@ def saved(db, rail, pulse):
 
 
 def record(db, command, view):
-    sql = '''INSERT INTO pulses (rail,pulse,job,x,y,shadow_revision,outcome)
-             VALUES (?,?,?,?,?,?,?)'''
+    band = canonical(view['band']) if view.get('band') else None
+    sql = '''INSERT INTO pulses (rail,pulse,job,x,y,shadow_revision,outcome,band)
+             VALUES (?,?,?,?,?,?,?,?)'''
     cursor = db.execute(sql, (command.rail, command.pulse, command.job, view['x'], view['y'],
-                             view['shadow_revision'], view['outcome']))
+                             view['shadow_revision'], view['outcome'], band))
     receipt = {'rail': command.rail, 'job': command.job, 'pulse': command.pulse, 'sequence': cursor.lastrowid, **view}
     signpost(db, command.rail, 'pulse', command.pulse, {'sequence': cursor.lastrowid, 'outcome': view['outcome']})
     return receipt

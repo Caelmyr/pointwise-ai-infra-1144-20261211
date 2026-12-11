@@ -1,0 +1,54 @@
+[
+  {
+    "band": null,
+    "energized": true,
+    "job": "strip-points",
+    "outcome": "emitted",
+    "pulse": "mark-x0",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 1,
+    "shadow_revision": 0,
+    "x": "0",
+    "y": "1"
+  },
+  {
+    "band": null,
+    "energized": true,
+    "job": "strip-points",
+    "outcome": "emitted",
+    "pulse": "mark-x2",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 2,
+    "shadow_revision": 0,
+    "x": "2",
+    "y": "10/3"
+  },
+  {
+    "band": null,
+    "energized": true,
+    "job": "strip-points",
+    "outcome": "emitted",
+    "pulse": "mark-x6",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 3,
+    "shadow_revision": 0,
+    "x": "6",
+    "y": "26/5"
+  },
+  {
+    "band": null,
+    "energized": true,
+    "job": "strip-points",
+    "outcome": "emitted",
+    "pulse": "mark-x8",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 4,
+    "shadow_revision": 0,
+    "x": "8",
+    "y": "17/3"
+  }
+]

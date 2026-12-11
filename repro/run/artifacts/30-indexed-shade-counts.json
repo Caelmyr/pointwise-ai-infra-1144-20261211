@@ -1,0 +1,109 @@
+{
+  "bay": {
+    "fitted": "strip-points",
+    "native": {
+      "content": {
+        "reference_x": "0",
+        "reference_y": "1"
+      },
+      "kind": "monitor",
+      "owner": "monitor-idx"
+    },
+    "pockets": 4,
+    "rail": "paper",
+    "used_pockets": 4
+  },
+  "meter": {
+    "by_revision": [
+      {
+        "attempts": 4,
+        "outcomes": {
+          "blanked": 0,
+          "emitted": 4,
+          "outside-output": 0,
+          "uncertified": 0
+        },
+        "revision": 0
+      },
+      {
+        "attempts": 3,
+        "outcomes": {
+          "blanked": 1,
+          "emitted": 1,
+          "outside-output": 0,
+          "uncertified": 1
+        },
+        "revision": 1
+      }
+    ],
+    "job": "strip-points",
+    "last_emission": {
+      "band": null,
+      "energized": true,
+      "job": "strip-points",
+      "outcome": "emitted",
+      "pulse": "idx-x2-safe",
+      "rail": "paper",
+      "sequence": 7,
+      "shadow_revision": 1,
+      "x": "2",
+      "y": "10/3"
+    },
+    "proof": "b81c94b065356ae58761381d79bc6bf15f33decebf263b1e558e0347d6c9cb61",
+    "rail": "paper"
+  },
+  "status": {
+    "attempts": 7,
+    "energized": 5,
+    "job": "strip-points",
+    "outcomes": {
+      "blanked": 1,
+      "emitted": 5,
+      "outside-output": 0,
+      "uncertified": 1
+    },
+    "rail": "paper"
+  },
+  "x2": {
+    "band": null,
+    "energized": true,
+    "job": "strip-points",
+    "outcome": "emitted",
+    "pulse": "idx-x2-safe",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 7,
+    "shadow_revision": 1,
+    "x": "2",
+    "y": "10/3"
+  },
+  "x4": {
+    "band": null,
+    "energized": false,
+    "job": "strip-points",
+    "outcome": "uncertified",
+    "pulse": "idx-x4-not-listed",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 6,
+    "shadow_revision": 1,
+    "x": "4",
+    "y": null
+  },
+  "x6": {
+    "band": [
+      "4",
+      "21/4"
+    ],
+    "energized": false,
+    "job": "strip-points",
+    "outcome": "blanked",
+    "pulse": "idx-x6-blocked",
+    "rail": "paper",
+    "replayed": false,
+    "sequence": 5,
+    "shadow_revision": 1,
+    "x": "6",
+    "y": "26/5"
+  }
+}

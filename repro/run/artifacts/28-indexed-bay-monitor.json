@@ -1,0 +1,29 @@
+{
+  "bay": {
+    "fitted": "strip-points",
+    "native": {
+      "content": {
+        "reference_x": "0",
+        "reference_y": "1"
+      },
+      "kind": "monitor",
+      "owner": "monitor-idx"
+    },
+    "pockets": 4,
+    "rail": "paper",
+    "used_pockets": 4
+  },
+  "fit": {
+    "created": true,
+    "job": "strip-points",
+    "layout": "indexed",
+    "proof": "b81c94b065356ae58761381d79bc6bf15f33decebf263b1e558e0347d6c9cb61",
+    "rail": "paper"
+  },
+  "monitor": {
+    "monitor": "monitor-idx",
+    "rail": "paper",
+    "reference_x": "0",
+    "reference_y": "1"
+  }
+}

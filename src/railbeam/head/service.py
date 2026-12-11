@@ -20,13 +20,24 @@ def active_card(db, rail, job):
 
 
 def read_gate(db, card):
+    # Batch-calibrated projective rulers are live conversion cards: every new
+    # request is checked against the controller's current closed bands.  The
+    # legacy manual piecewise card keeps the shade page captured at prepare.
+    live = card.get('gate_policy') == 'live' or card['material'].get('format') == 'projective'
+    if live:
+        return revision(db, card['rail'])
     return revision(db, card['rail'], card['shadow_at_prepare'])
 
 
 def check_position(card, geometry, tick, gate):
     value = material_at(card, tick)
     result = outcome(geometry, value, gate)
-    return position_view(tick, value, gate.revision, result)
+    band = None
+    if value is not None and geometry.output.includes(value):
+        matched = gate.band(value)
+        if matched is not None:
+            band = matched.wire()
+    return position_view(tick, value, gate.revision, result, band)
 
 
 def inspect_position(db, card, geometry, tick):

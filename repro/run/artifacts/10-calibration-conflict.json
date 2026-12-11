@@ -1,0 +1,42 @@
+{
+  "blank_count": 0,
+  "coefficients": null,
+  "evidence": [
+    {
+      "reading": "a",
+      "x": "0",
+      "y": "0"
+    },
+    {
+      "reading": "b",
+      "x": "1",
+      "y": "1"
+    },
+    {
+      "reading": "c",
+      "x": "2",
+      "y": "4"
+    },
+    {
+      "reading": "d",
+      "x": "3",
+      "y": "9"
+    }
+  ],
+  "positions": [],
+  "profile": "must-not-install",
+  "profile_created": false,
+  "profile_proof": null,
+  "proof": "c68392a57a54309ffeb4a243e08e965f7f96ef1372def5d23cdc1befcec019c7",
+  "publish_refused": "4 sight readings contradict every projective ruler (linear rank 4 of 3)",
+  "rail": "wide",
+  "rank": 4,
+  "ready": false,
+  "reason": "4 sight readings contradict every projective ruler (linear rank 4 of 3)",
+  "record_created": true,
+  "ruler": null,
+  "run": "mess",
+  "seal": "c2a02de90648dc8746db104baf83b7bbedb2f80d9aa447dfa0c812f65e35917b",
+  "sight_count": 4,
+  "status": "conflict"
+}
